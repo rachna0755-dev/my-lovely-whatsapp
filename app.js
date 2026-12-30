@@ -38,3 +38,13 @@ $("messageForm").addEventListener("submit",event=>{
 $("newChatButton").addEventListener("click",()=>{const name=prompt("Who would you like to chat with?");if(!name||!name.trim())return;const clean=name.trim().slice(0,40);const id="chat-"+Date.now();chats.unshift({id,name:clean,initials:clean.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase(),color:"pink",status:"Preview contact",time:"now",preview:"Start a lovely conversation",unread:0,messages:[]});saveChats();renderChats($("chatSearch").value);openChat(id)});
 $("unreadButton").addEventListener("click",()=>{ $("chatSearch").value="";renderChats("") });
 renderChats();
+/* Feature 1 interactions: welcome -> account choices */
+const welcomeScreen = $("welcomeScreen");
+const authScreen = $("authScreen");
+$("welcomeContinue").addEventListener("click",()=>{welcomeScreen.classList.add("hidden");authScreen.classList.remove("hidden")});
+$("authBack").addEventListener("click",()=>{authScreen.classList.add("hidden");welcomeScreen.classList.remove("hidden")});
+$("createAccountButton").addEventListener("click",()=>{$("authFeedback").textContent="Create Account selected. Secure registration will be connected when the authentication backend is added."});
+$("loginButton").addEventListener("click",()=>{$("authFeedback").textContent="Log In selected. Secure login will be connected when the authentication backend is added."});
+document.querySelectorAll("[data-provider]").forEach(button=>button.addEventListener("click",()=>{$("authFeedback").textContent=button.dataset.provider+" selected. Provider sign-in is a preview until secure authentication is configured."}));
+$("termsLink").addEventListener("click",event=>event.preventDefault());
+$("privacyLink").addEventListener("click",event=>event.preventDefault());
