@@ -13,6 +13,36 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+
+  <section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
+    <div class="scrapbook-sparkle sparkle-a">✦</div><div class="scrapbook-sparkle sparkle-b">♡</div><div class="scrapbook-sparkle sparkle-c">✧</div>
+    <div class="welcome-paper">
+      <div class="welcome-ribbon">A LITTLE PLACE FOR YOUR PEOPLE</div>
+      <div class="bunny-mascot" aria-label="Cute white bunny with pink ears" role="img"><span class="bunny-ear ear-left"></span><span class="bunny-ear ear-right"></span><span class="bunny-face"><i class="bunny-eye eye-left"></i><i class="bunny-eye eye-right"></i><i class="bunny-cheek cheek-left"></i><i class="bunny-cheek cheek-right"></i><i class="bunny-nose"></i></span></div>
+      <div class="welcome-logo"><span class="welcome-logo-mark">m</span><span>Kawaii <b>WhatsApp</b></span></div>
+      <p class="welcome-kicker">YOUR COZY CHAT CORNER</p>
+      <h1 id="welcomeTitle">Welcome to<br><span>Kawaii WhatsApp!</span></h1>
+      <p class="welcome-description">A softer little space to chat, share moments, and stay close to your favourite people.</p>
+      <button class="welcome-primary" id="welcomeContinue" type="button">Get started <span aria-hidden="true">→</span></button>
+      <p class="welcome-footnote">made with a little extra lovely</p>
+    </div>
+  </section>
+  <section class="auth-screen hidden" id="authScreen" aria-labelledby="authTitle">
+    <div class="auth-paper">
+      <button class="auth-back" id="authBack" type="button">← Back</button>
+      <div class="auth-mini-bunny">♡</div>
+      <p class="welcome-kicker">LET'S GET YOU CONNECTED</p>
+      <h1 id="authTitle">Your chats, <span>your way.</span></h1>
+      <p class="auth-description">Create an account or log in to continue.</p>
+      <div class="auth-main-actions"><button id="createAccountButton" type="button">Create Account</button><button id="loginButton" type="button">Log In</button></div>
+      <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+      <div class="provider-actions"><button type="button" data-provider="Google"><span class="provider-letter google-letter">G</span>Google</button><button type="button" data-provider="Apple"><span class="provider-letter apple-letter">●</span>Apple</button><button type="button" data-provider="Email"><span class="provider-letter email-letter">✉</span>Email</button></div>
+      <p class="auth-feedback" id="authFeedback" role="status" aria-live="polite">Sign-in options are a visual preview. Secure account sign-in will be connected in a later build.</p>
+      <p class="auth-legal">By continuing, you agree to our <a href="#" id="termsLink">Terms of Service</a> and <a href="#" id="privacyLink">Privacy Policy</a>.</p>
+      <a class="auth-help" href="mailto:support@example.com">Need help?</a>
+    </div>
+  </section>
+
   <main class="app-shell">
     <aside class="sidebar">
       <header class="brand-row">
