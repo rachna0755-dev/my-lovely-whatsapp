@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4f8">
+  <meta name="description" content="My Lovely WhatsApp — a cozy, kawaii-inspired messaging app.">
+  <title>My Lovely WhatsApp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <header class="brand-row">
+        <div class="brand-mark" aria-hidden="true">m</div>
+        <div><p class="eyebrow">YOUR LITTLE CHAT SPACE</p><h1>My Lovely <span>WhatsApp</span></h1></div>
+        <button class="icon-button" id="newChatButton" aria-label="Start a new chat" title="New chat">＋</button>
+      </header>
+
+      <div class="profile-strip">
+        <div class="avatar avatar-self">Y</div>
+        <div class="profile-copy"><strong>Your profile</strong><span>Make today lovely</span></div>
+        <button class="icon-button subtle" aria-label="Profile settings" title="Profile settings">⚙</button>
+      </div>
+
+      <div class="sidebar-heading"><h2>Messages</h2><button class="text-button" id="unreadButton">All chats</button></div>
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="chatSearch" type="search" placeholder="Search your chats" autocomplete="off"></label>
+
+      <nav class="chat-list" id="chatList" aria-label="Chats"></nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Preview mode <span class="footer-separator">·</span> Messages stay on this device</div>
+    </aside>
+
+    <section class="conversation" aria-label="Conversation">
+      <div class="welcome-panel" id="welcomePanel">
+        <div class="welcome-art"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-heart">♡</div><div class="art-card">a little note<br><strong>you make life lovely</strong></div></div>
+        <p class="eyebrow">A LITTLE SPACE FOR YOUR PEOPLE</p>
+        <h2>Good chats, <span>soft moments.</span></h2>
+        <p class="welcome-copy">Choose a conversation to get started. Your cozy chat corner is ready.</p>
+      </div>
+
+      <div class="chat-view hidden" id="chatView">
+        <header class="conversation-header">
+          <div class="contact-summary"><div class="avatar" id="activeAvatar">M</div><div><h2 id="activeName">Mia</h2><p id="activeStatus">online</p></div></div>
+          <div class="header-actions"><button class="icon-button" aria-label="Search in conversation" title="Search">⌕</button><button class="icon-button" aria-label="More conversation options" title="More options">···</button></div>
+        </header>
+        <div class="message-area" id="messageArea" aria-live="polite"></div>
+        <form class="composer" id="messageForm">
+          <button class="icon-button composer-extra" type="button" aria-label="Add attachment" title="Attachments">＋</button>
+          <input id="messageInput" type="text" maxlength="2000" placeholder="Write a lovely message…" autocomplete="off" aria-label="Message">
+          <button class="send-button" type="submit">Send <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+    </section>
+    <aside class="details-panel"><div class="details-top"><span class="detail-spark">✳</span><p class="eyebrow">A LITTLE REMINDER</p><h2>Stay close<br>to your <span>people.</span></h2><p>Good things are even better when shared.</p></div><div class="details-card"><div class="detail-icon">♡</div><strong>Made for meaningful moments</strong><span>Simple chats, thoughtful details, and a softer place to connect.</span></div><div class="preview-note"><span class="note-dot"></span><div><strong>Early preview</strong><p>Real accounts, delivery, and calls will need a secure backend before launch.</p></div></div></aside>
+  </main>
+</body>
+</html>
