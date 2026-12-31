@@ -41,10 +41,52 @@ renderChats();
 /* Feature 1 interactions: welcome -> account choices */
 const welcomeScreen = $("welcomeScreen");
 const authScreen = $("authScreen");
-$("welcomeContinue").addEventListener("click",()=>{welcomeScreen.classList.add("hidden");authScreen.classList.remove("hidden")});
-$("authBack").addEventListener("click",()=>{authScreen.classList.add("hidden");welcomeScreen.classList.remove("hidden")});
-$("createAccountButton").addEventListener("click",()=>{$("authFeedback").textContent="Create Account selected. Secure registration will be connected when the authentication backend is added."});
-$("loginButton").addEventListener("click",()=>{$("authFeedback").textContent="Log In selected. Secure login will be connected when the authentication backend is added."});
-document.querySelectorAll("[data-provider]").forEach(button=>button.addEventListener("click",()=>{$("authFeedback").textContent=button.dataset.provider+" selected. Provider sign-in is a preview until secure authentication is configured."}));
-$("termsLink").addEventListener("click",event=>event.preventDefault());
-$("privacyLink").addEventListener("click",event=>event.preventDefault());
+$("welcomeContinue").addEventListener("click",()=>{welcomeScreen.classList.add("hidden");authScreen.classList.remove("hidden");$("authBack").focus()});
+$("authBack").addEventListener("click",()=>{showAccountChoices();authScreen.classList.add("hidden");welcomeScreen.classList.remove("hidden");$("welcomeContinue").focus()});
+$("createAccountButton").addEventListener("click",()=>showAccountForm("create"));
+$("loginButton").addEventListener("click",()=>showAccountForm("login"));
+$("authFormBack").addEventListener("click",showAccountChoices);
+$("previewContinue").addEventListener("click",()=>{
+  welcomeScreen.classList.add("hidden");
+  authScreen.classList.add("hidden");
+  document.querySelector(".app-shell").inert=false;
+  document.querySelector(".app-shell").removeAttribute("aria-hidden");
+  $("chatSearch").focus();
+});
+function showAccountForm(mode){
+  const creating=mode==="create";
+  $("authChoices").classList.add("hidden");
+  $("authFormPanel").classList.remove("hidden");
+  authScreen.setAttribute("aria-labelledby","authFormTitle");
+  $("authFormTitle").textContent=creating?"Create Account":"Log In";
+  $("authFormDescription").textContent=creating?"Enter an email and password to preview the account creation form.":"Enter your email and password to preview the login form.";
+  $("authSubmit").textContent=creating?"Create Account":"Log In";
+  $("authPassword").minLength=creating?8:0;
+  $("authPassword").value="";
+  $("authFormFeedback").textContent="Preview only: do not enter a real password. Nothing is sent or saved, and authentication is not available.";
+  $("authEmail").focus();
+}
+function showAccountChoices(){
+  $("authFormPanel").classList.add("hidden");
+  $("authChoices").classList.remove("hidden");
+  authScreen.setAttribute("aria-labelledby","authTitle");
+  $("accountForm").reset();
+  $("createAccountButton").focus();
+}
+$("accountForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  $("authPassword").value="";
+  $("authFormFeedback").textContent="This is only a form preview. No account was created and no sign-in was attempted.";
+});
+const providerMessages = {
+  Google: "Google sign-in is coming soon! We're preparing secure account access.",
+  Apple: "Apple sign-in is coming soon! We're preparing secure account access.",
+  Email: "Email sign-in is coming soon! We're preparing secure account access."
+};
+document.querySelectorAll("[data-provider]").forEach(button=>button.addEventListener("click",()=>{
+  $("authFeedback").textContent=providerMessages[button.dataset.provider];
+}));
+document.querySelectorAll("[data-preview-info]").forEach(link=>link.addEventListener("click",event=>{
+  event.preventDefault();
+  $("authFeedback").textContent=link.dataset.previewInfo;
+}));
