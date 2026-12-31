@@ -61,7 +61,41 @@
     </div>
   </section>
 
-  <main class="app-shell" inert aria-hidden="true">
+
+  <section class="profile-setup-screen hidden" id="profileSetupScreen" role="dialog" aria-modal="true" aria-labelledby="profileSetupTitle">
+    <div class="profile-setup-card">
+      <button class="profile-close" id="profileCloseButton" type="button" aria-label="Close profile setup">×</button>
+      <div class="profile-badge">YOUR LITTLE CORNER</div>
+      <div class="profile-avatar-preview" id="profileAvatarPreview">Y</div>
+      <h2 id="profileSetupTitle">Let's set up your profile!</h2>
+      <p class="profile-intro">Add the details you'd like people to see. You can change them anytime.</p>
+      <form id="profileSetupForm">
+        <label class="profile-field" for="profileDisplayName">Display name
+          <input id="profileDisplayName" name="displayName" type="text" maxlength="40" placeholder="Your name" required>
+        </label>
+        <label class="profile-field" for="profileUsername">Username
+          <span class="username-input"><span>@</span><input id="profileUsername" name="username" type="text" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" placeholder="yourname" required></span>
+          <small>3–20 characters; letters, numbers and underscores.</small>
+        </label>
+        <label class="profile-field" for="profileAbout">About
+          <textarea id="profileAbout" name="about" maxlength="140" rows="3" placeholder="A little something about you…"></textarea>
+        </label>
+        <label class="profile-field" for="profileBirthday">Birthday <span class="optional-label">optional</span>
+          <input id="profileBirthday" name="birthday" type="date">
+        </label>
+        <fieldset class="profile-themes">
+          <legend>Profile theme</legend>
+          <label><input type="radio" name="profileTheme" value="pink" checked><span class="theme-swatch theme-pink"></span>Pink</label>
+          <label><input type="radio" name="profileTheme" value="lavender"><span class="theme-swatch theme-lavender"></span>Lavender</label>
+          <label><input type="radio" name="profileTheme" value="peach"><span class="theme-swatch theme-peach"></span>Peach</label>
+          <label><input type="radio" name="profileTheme" value="mint"><span class="theme-swatch theme-mint"></span>Mint</label>
+        </fieldset>
+        <p class="profile-save-note" id="profileSaveNote" role="status" aria-live="polite">Preview only: profile details are saved in this browser, not sent to an account or server.</p>
+        <button class="profile-save-button" type="submit">Save Profile</button>
+      </form>
+    </div>
+  </section>
+\n  <main class="app-shell" inert aria-hidden="true">
     <aside class="sidebar">
       <header class="brand-row">
         <div class="brand-mark" aria-hidden="true">m</div>
@@ -72,7 +106,7 @@
       <div class="profile-strip">
         <div class="avatar avatar-self">Y</div>
         <div class="profile-copy"><strong>Your profile</strong><span>Make today lovely</span></div>
-        <button class="icon-button subtle" aria-label="Profile settings" title="Profile settings">⚙</button>
+        <button class="icon-button subtle" id="profileSettingsButton" aria-label="Set up your profile" title="Profile settings">⚙</button>
       </div>
 
       <div class="sidebar-heading"><h2>Messages</h2><button class="text-button" id="unreadButton">All chats</button></div>
