@@ -90,3 +90,65 @@ document.querySelectorAll("[data-preview-info]").forEach(link=>link.addEventList
   event.preventDefault();
   $("authFeedback").textContent=link.dataset.previewInfo;
 }));
+
+/* Step 29: Profile Setup — browser-local preview only */
+const profileDefaults = {displayName:"Your profile",username:"",about:"Make today lovely",birthday:"",theme:"pink"};
+function readProfile(){
+  try { return {...profileDefaults,...JSON.parse(localStorage.getItem("mlw-preview-profile")||"{}")}; }
+  catch { return {...profileDefaults}; }
+}
+let currentProfile = readProfile();
+function profileInitials(name){
+  return String(name||"Y").trim().split(/\\s+/).slice(0,2).map(part=>part[0]||"").join("").toUpperCase() || "Y";
+}
+function updateProfilePreview(){
+  const name = currentProfile.displayName || "Your profile";
+  const avatar = profileInitials(name);
+  $("profileAvatarPreview").textContent = avatar;
+  const stripAvatar = document.querySelector(".profile-strip .avatar");
+  if(stripAvatar) stripAvatar.textContent = avatar;
+  const copy = document.querySelector(".profile-copy");
+  if(copy){ copy.querySelector("strong").textContent=name; copy.querySelector("span").textContent=currentProfile.about || "Make today lovely"; }
+  if(stripAvatar) stripAvatar.className = "avatar " + (currentProfile.theme==="lavender" ? "avatar-self" : "theme-avatar-"+currentProfile.theme);
+  $("profileSetupScreen").dataset.theme = currentProfile.theme;
+}
+function openProfileSetup(){
+  currentProfile=readProfile();
+  $("profileDisplayName").value=currentProfile.displayName==="Your profile"?"":currentProfile.displayName;
+  $("profileUsername").value=currentProfile.username;
+  $("profileAbout").value=currentProfile.about==="Make today lovely"?"":currentProfile.about;
+  $("profileBirthday").value=currentProfile.birthday;
+  const choice=document.querySelector('input[name="profileTheme"][value="'+currentProfile.theme+'"]');
+  if(choice) choice.checked=true;
+  updateProfilePreview();
+  $("profileSetupScreen").classList.remove("hidden");
+  $("profileDisplayName").focus();
+}
+function closeProfileSetup(){ $("profileSetupScreen").classList.add("hidden"); $("profileSettingsButton").focus(); }
+$("profileSettingsButton").addEventListener("click",openProfileSetup);
+$("profileCloseButton").addEventListener("click",closeProfileSetup);
+$("profileSetupScreen").addEventListener("click",event=>{if(event.target===$("profileSetupScreen"))closeProfileSetup();});
+$("profileDisplayName").addEventListener("input",event=>{$("profileAvatarPreview").textContent=profileInitials(event.target.value);});
+$("profileSetupForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const username=$("profileUsername").value.trim().replace(/^@/,"");
+  if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){
+    $("profileSaveNote").textContent="Please use 3–20 letters, numbers or underscores for your username.";
+    $("profileUsername").focus();return;
+  }
+  currentProfile={
+    displayName:$("profileDisplayName").value.trim(),
+    username,
+    about:$("profileAbout").value.trim(),
+    birthday:$("profileBirthday").value,
+    theme:document.querySelector('input[name="profileTheme"]:checked').value
+  };
+  try{
+    localStorage.setItem("mlw-preview-profile",JSON.stringify(currentProfile));
+    $("profileSaveNote").textContent="Profile saved in this browser preview. It is not published or connected to an account.";
+  }catch{
+    $("profileSaveNote").textContent="This browser could not save the preview profile. Your details have not been sent anywhere.";
+  }
+  updateProfilePreview();
+});
+updateProfilePreview();
